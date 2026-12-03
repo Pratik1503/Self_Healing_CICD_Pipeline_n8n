@@ -36,11 +36,11 @@ jobs:
           curl -X POST "${{ secrets.N8N_WEBHOOK_URL }}" \
           -H "Content-Type: application/json" \
           -H "x-webhook-secret: ${{ secrets.N8N_WEBHOOK_SECRET }}" \
-          -d {
+          -d '{
             "run_id": "${{ github.run_id }}",
             "repo": "${{ github.repository }}",
             "commit": "${{ github.sha }}",
             "branch": "${{ github.ref_name }}",
-            "actor": "${{ github.actor }}",
-          }
+            "actor": "${{ github.actor }}"
+          }'
           
